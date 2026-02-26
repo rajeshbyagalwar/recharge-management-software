@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recharge Manager | Professional Dashboard</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Auth View -->
+        <div id="login-view" class="view hidden">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <i data-lucide="zap" class="logo-icon"></i>
+                        <h1>Recharge Manager</h1>
+                        <p>Secure IT Login</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">Secure ID</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="user"></i>
+                                <input type="text" id="username" placeholder="Enter identification" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Security Password</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="password" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span>Access System</span>
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </form>
+                    <div id="login-error" class="error-text hidden"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view hidden">
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <i data-lucide="zap"></i>
+                    <span>Recharge SW</span>
+                </div>
+                <ul class="nav-links">
+                    <li class="active" data-page="home"><i data-lucide="layout-dashboard"></i> Dashboard</li>
+                    <li data-page="entry"><i data-lucide="plus-circle"></i> Data Entry</li>
+                    <li data-page="connections"><i data-lucide="list"></i> Connections</li>
+                    <li data-page="history"><i data-lucide="history"></i> Audit Logs</li>
+                </ul>
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="avatar">IT</div>
+                        <div class="user-details">
+                            <span id="display-name">Admin</span>
+                            <span id="display-role">Administrator</span>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="btn-icon"><i data-lucide="log-out"></i></button>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <header class="top-bar">
+                    <h2 id="page-title">Dashboard Overview</h2>
+                    <div class="top-bar-actions">
+                        <button class="btn-secondary" id="export-excel-btn"><i data-lucide="file-spreadsheet"></i>
+                            Excel</button>
+                        <button class="btn-secondary" id="export-pdf-btn"><i data-lucide="file-text"></i> PDF</button>
+                        <div class="notification-badge">
+                            <i data-lucide="bell"></i>
+                            <span class="badge" id="alert-count">0</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="page-content" class="page-container">
+                    <!-- Dynamic content will be injected here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

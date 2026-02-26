@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Database
+server/*.db
+server/recharge.db
+server/backups/
+
+# OS
+.DS_Store
+Thumbs.db
